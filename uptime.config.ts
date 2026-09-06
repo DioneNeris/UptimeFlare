@@ -6,7 +6,7 @@ const pageConfig: PageConfig = {
   title: "Zelo Status",
   // Links shown at the header of your status page, could set `highlight` to `true`
   links: [
-    { link: 'https://zelo-app.hotelpousadacentral.com.br', label: 'Zelo App' },
+    { link: 'https://zelo.hotelpousadacentral.com.br', label: 'Zelo App' },
     { link: 'mailto:suporte@hotelpousadacentral.com.br', label: 'Suporte', highlight: true },
   ],
 }
@@ -18,9 +18,9 @@ const workerConfig: WorkerConfig = {
       id: 'zelo_frontend',
       name: 'Zelo Web App',
       method: 'GET',
-      target: 'https://zelo-app.hotelpousadacentral.com.br',
+      target: 'https://zelo.hotelpousadacentral.com.br',
       tooltip: 'Página inicial do sistema',
-      statusPageLink: 'https://zelo-app.hotelpousadacentral.com.br',
+      statusPageLink: 'https://zelo.hotelpousadacentral.com.br',
       timeout: 10000,
     },
     {
@@ -37,6 +37,19 @@ const workerConfig: WorkerConfig = {
   notification: {
     timeZone: 'America/Fortaleza',
     gracePeriod: 3,
+    webhook: {
+      url: 'https://SUA_URL_DA_EVOLUTION/message/sendText/SUA_INSTANCIA',
+      method: 'POST',
+      headers: {
+        'apikey': 'SUA_API_KEY_DA_EVOLUTION',
+        'Content-Type': 'application/json'
+      },
+      payloadType: 'json',
+      payload: {
+        number: '5585999999999', // Substitua pelo seu número com DDI e DDD
+        text: '🚨 *Alerta Zelo Status*\n\n$MSG',
+      },
+    }
   },
 }
 
