@@ -1,6 +1,20 @@
 // Don't edit this line
 import { MaintenanceConfig, PageConfig, WorkerConfig } from './types/config'
 
+// Função auxiliar para recuperar variáveis de ambiente no Cloudflare (globalThis.env)
+// ou durante o build time do Node (process.env)
+const getEnv = (key: string) => {
+  // @ts-ignore
+  if (typeof globalThis !== 'undefined' && globalThis.env && globalThis.env[key]) {
+    // @ts-ignore
+    return globalThis.env[key]
+  }
+  if (typeof process !== 'undefined' && process.env && process.env[key]) {
+    return process.env[key]
+  }
+  return ''
+}
+
 const pageConfig: PageConfig = {
   // Title for your status page
   title: "Zelo Status",
@@ -38,15 +52,19 @@ const workerConfig: WorkerConfig = {
     timeZone: 'America/Fortaleza',
     gracePeriod: 3,
     webhook: {
-      url: 'https://SUA_URL_DA_EVOLUTION/message/sendText/SUA_INSTANCIA',
+      // URL recuperada das variáveis de ambiente da Cloudflare (EVOLUTION_API_URL)
+      // Ex: https://api.sua-evolution.com/message/sendText/SUA_INSTANCIA
+      url: getEnv('EVOLUTION_API_URL'),
       method: 'POST',
       headers: {
-        'apikey': 'SUA_API_KEY_DA_EVOLUTION',
+        // Chave invisível protegida na nuvem
+        'apikey': getEnv('EVOLUTION_API_KEY'),
         'Content-Type': 'application/json'
       },
       payloadType: 'json',
       payload: {
-        number: '5585999999999', // Substitua pelo seu número com DDI e DDD
+        // Número também oculto do código-fonte público
+        number: getEnv('WHATSAPP_NUMBER'),
         text: '🚨 *Alerta Zelo Status*\n\n$MSG',
       },
     }
